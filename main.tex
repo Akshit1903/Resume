@@ -1,0 +1,196 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins to guarantee single page fit
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubItemListStart}{\begin{itemize}[leftmargin=0.15in, label={$\vcenter{\hbox{\tiny$\bullet$}}$}]}
+\newcommand{\resumeSubItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% ----------HEADING----------
+\begin{center}
+  {\Huge \scshape Akshit Lalit} \\ \vspace{5pt}
+  \small
+  \faMapMarker\ Bengaluru, India~| ~
+  \faPhone\ +91 8882622155~| ~
+  \href{mailto:akshit.lalit@gmail.com}{\faEnvelope\ \underline{akshit.lalit@gmail.com}}~| ~
+  \href{https://www.linkedin.com/in/akshit-lalit/}{\faLinkedin\ \underline{LinkedIn}}~| ~
+  \href{https://github.com/Akshit1903/}{\faGithub\ \underline{GitHub}}~| ~
+  \href{https://leetcode.com/akshit19/}{\faCode\ \underline{LeetCode}}
+  \vspace{-6pt}
+\end{center}
+
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{PhonePe Pvt. Ltd.}{July 2024 -- Present}
+{Software Engineer (Backend) -- Merchant Management}{Bengaluru, India}
+\resumeItemListStart
+\item \small{\textbf{Contact Point Verification (CPV)}}
+\resumeSubItemListStart
+\resumeItem{Collaborated with \textbf{Product, Data Science, and Operations teams} to integrate an in-path \textbf{Data Science model} for relevance and quality validation of \textbf{2.94M+ store images monthly}, blocking \textbf{171.8K+ (5.84\%)} non-compliant uploads at ingestion.}
+\resumeItem{Designed a modular \textbf{image upload and verification framework} adhering to \textbf{RBI compliance guidelines}, integrating an in-house workflow orchestration library, enabling \textbf{634K+ image sets} to be evaluated monthly.}
+\resumeItem{Integrated open-source LLMs (\textbf{Qwen/Llama}), running on in-house \textbf{A100/H100 GPUs}, into the image submission flow to automatically derive Merchant Category Codes (\textbf{MCCs}). This saved \textbf{65\%} of image verification bandwidth, reducing operational expenses by \textbf{95+ Cr INR}. Achieved \textbf{sub-23ms p99 latency} across two in-path LLM calls.}
+
+\resumeSubItemListEnd
+
+\item \small{\textbf{Store Address Update Framework}}
+\resumeSubItemListStart
+\resumeItem{Enabled the monthly update of \textbf{~143K+ store addresses} by designing a \textbf{modular} address update framework that categorizes merchant address updates into \textbf{distance-based buckets} by calculating variance between onboarding and transaction coordinates.}
+\resumeItem{Orchestrated \textbf{Apache Airflow DAGs} to ingest initial onboarding and transaction coordinates from Data Science (DS) models into backend databases, enhancing location-based service accuracy for \textbf{48.6M+ merchants (80\% of total merchant base)}.}
+\resumeSubItemListEnd
+
+\item \small{\textbf{OSV (Original Seen \& Verified) KYC}}
+\resumeSubItemListStart
+\resumeItem{Owned end-to-end delivery of the \textbf{time-critical Authorized Signatory (OSV) re-KYC system} for \textbf{50,000+ offline mass merchants} under strict \textbf{RBI compliance timelines}, driving cross-functional alignment with Product and Business teams and implementing \textbf{HBase-based low-latency merchant whitelisting}.}
+\resumeSubItemListEnd
+
+\item \small{\textbf{Store Addition Fraud Resistance}}
+\resumeSubItemListStart
+\resumeItem{Implemented \textbf{sliding-window counters} to track store addition velocity and automatically enforce threshold-based blocking against fraudulent behavior, evaluating \textbf{18.33K+ monthly cases} and blocking \textbf{6.38K+ (34.8\%)} fraudulent attempts at ingestion.}
+\resumeSubItemListEnd
+
+
+\resumeItemListEnd
+
+\resumeSubheading
+{PhonePe Pvt. Ltd.}{January 2024 -- June 2024}
+{Software Engineer Intern (Backend) -- Merchant Management}{Bengaluru, India}
+\resumeItemListStart
+\resumeItem{Decoupled validation logic from core monolith service into \textbf{Darbaan}, standalone validation library shared across downstream microservices. This library was adopted and integrated by the 3+ teams, improving validation consistency.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Tally Solutions Pvt. Ltd.}{May 2023 -- August 2023}
+{Software Engineer Intern}{Remote}
+\resumeItemListStart
+\resumeItem{Developed an \textbf{accessible payment gateway application} for \textbf{visually impaired users} using \textbf{React.js}.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-14pt}
+
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{\item{
+          \textbf{Languages: }{Java, SQL, C/C++, Dart} \\
+          \textbf{Frameworks: }{Dropwizard, Guice, Spring State Machine, REST APIs, Hystrix} \\
+          \textbf{Distributed Systems \& Data: }{Apache Airflow, Aerospike, HBase, MySQL/MariaDB, MongoDB, RabbitMQ} \\
+          \textbf{Tools \& Methodologies: }{Distributed System Design, Microservice Architecture, Concurrency, Docker, Git, GitLab} \\
+          \textbf{AI-Assisted Development: }{OpenCode/ Claude Code, GitHub Copilot/Google AI Studio, LiteLLM}
+        }}
+\end{itemize}
+\vspace{-18pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+\resumeSubheading
+{Netaji Subhas University of Technology (NSUT)}{New Delhi, India}
+{Bachelor of Technology in Information Technology \& Network Security (CGPA: \textbf{8.31 / 10.0})}{2020 -- 2024}
+\resumeSubHeadingListEnd
+
+%-----------ACHIEVEMENTS-----------
+\section{Achievements}
+\resumeItemListStart
+\resumeItem{\textbf{PhonePe Hackathon 6 Winner:} Built ML models (Gradient Boosting, XGBoost, Random Forest) correlating merchant transaction patterns with MCCs to detect miscategorizations and recover lost MDR revenue\href{https://drive.google.com/drive/folders/1xR1VCAB4ALXAOntIqnaPMrD6mX-ggNhO?usp=sharing}{$|$ Demo, Gallery and Certificate}}
+\resumeItem {\textbf{Tally CodeBrewers 2022} weekend \textbf{hackathon finalist} (Team: Ctrl C Ctrl V) $|$
+  \href{https://drive.google.com/file/d/1snjxXtgyqWeCew-klDlEnRm-hoGiVfoM/view?usp=sharing}{Certificate}}
+\resumeItemListEnd
+\vspace{-18pt}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\textbf{EasyMi: NFC-Powered Offline Shopping Platform} $|$ {\href{https://github.com/Akshit1903/EasyMi}{\faGithub\ GitHub}} $|$ \href{https://github.com/Akshit1903/EasyMi/raw/main/app-release.apk}{\faAndroid\ Release APK} $|$ {\href{https://youtu.be/8rK-K-Eq_qg}{\faYoutube\ YouTube}}}{}
+\resumeItemListStart
+\resumeItem{Designed an end-to-end retail application enabling $O(1)$ product retrieval via in-store NFC tags, cart management, and order tracking. \textbf{(Flutter, Firebase, NFC)}}
+\resumeItemListEnd
+\vspace{-12pt}
+% \resumeProjectHeading
+%     {\textbf{MergerMan: PDF Merging Engine} $|$ {\href{https://github.com/Akshit1903/MergerMan}{\faGithub\ GitHub}} $|$ {\href{https://merger-man.vercel.app/}{\faLink\ Live App}} $|$ {\href{https://youtu.be/A-LjRjullyg}{\faYoutube\ YouTube}}}{}
+%     \resumeItemListStart
+%       \resumeItem{Built a web utility for stream-based merging and trimming of multi-document PDF files with session state persistence. \textbf{(Node.js, Express, MongoDB, EJS)}}
+%     \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\end{document}
