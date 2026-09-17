@@ -1,0 +1,51 @@
+%-----------EXPERIENCE-----------
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{PhonePe Pvt. Ltd.}{July 2024 -- Present}
+{Software Engineer (Backend) -- Merchant Management}{Bengaluru, India}
+\resumeItemListStart
+\item \small{\textbf{Contact Point Verification (CPV)}}
+\resumeSubItemListStart
+\resumeItem{Collaborated with \textbf{Product, Data Science, and Operations teams} to integrate an in-path \textbf{Data Science model} for relevance and quality validation of \textbf{2.94M+ store images monthly}, blocking \textbf{171.8K+ (5.84\%)} non-compliant uploads at ingestion.}
+\resumeItem{Designed a modular \textbf{image upload and verification framework} adhering to \textbf{RBI compliance guidelines}, integrating an in-house workflow orchestration library, enabling \textbf{634K+ image sets} to be evaluated monthly.}
+\resumeItem{Integrated open-source LLMs (\textbf{Qwen/Llama}), running on in-house \textbf{A100/H100 GPUs}, into the image submission flow to automatically derive Merchant Category Codes (\textbf{MCCs}). This saved \textbf{65\%} of image verification bandwidth, reducing operational expenses by \textbf{95+ Cr INR}. Achieved \textbf{sub-23ms p99 latency} across two in-path LLM calls.}
+
+\resumeSubItemListEnd
+
+\item \small{\textbf{Store Address Update Framework}}
+\resumeSubItemListStart
+\resumeItem{Enabled the monthly update of \textbf{~143K+ store addresses} by designing a \textbf{modular} address update framework that categorizes merchant address updates into \textbf{distance-based buckets} by calculating variance between onboarding and transaction coordinates.}
+\resumeItem{Orchestrated \textbf{Apache Airflow DAGs} to ingest initial onboarding and transaction coordinates from Data Science (DS) models into backend databases, enhancing location-based service accuracy for \textbf{48.6M+ merchants (80\% of total merchant base)}.}
+\resumeSubItemListEnd
+
+\item \small{\textbf{OSV (Original Seen \& Verified) KYC}}
+\resumeSubItemListStart
+\resumeItem{Owned end-to-end delivery of the \textbf{time-critical Authorized Signatory (OSV) re-KYC system} for \textbf{50,000+ offline mass merchants} under strict \textbf{RBI compliance timelines}, driving cross-functional alignment with Product and Business teams and implementing \textbf{HBase-based low-latency merchant whitelisting}.}
+\resumeSubItemListEnd
+
+\item \small{\textbf{Store Addition Fraud Resistance}}
+\resumeSubItemListStart
+\resumeItem{Implemented \textbf{sliding-window counters} to track store addition velocity and automatically enforce threshold-based blocking against fraudulent behavior, evaluating \textbf{18.33K+ monthly cases} and blocking \textbf{6.38K+ (34.8\%)} fraudulent attempts at ingestion.}
+\resumeSubItemListEnd
+
+
+\resumeItemListEnd
+
+\resumeSubheading
+{PhonePe Pvt. Ltd.}{January 2024 -- June 2024}
+{Software Engineer Intern (Backend) -- Merchant Management}{Bengaluru, India}
+\resumeItemListStart
+\resumeItem{Decoupled validation logic from core monolith service into \textbf{Darbaan}, standalone validation library shared across downstream microservices. This library was adopted and integrated by the 3+ teams, improving validation consistency.}
+\resumeItemListEnd
+
+\resumeSubheading
+{Tally Solutions Pvt. Ltd.}{May 2023 -- August 2023}
+{Software Engineer Intern}{Remote}
+\resumeItemListStart
+\resumeItem{Developed an \textbf{accessible payment gateway application} for \textbf{visually impaired users} using \textbf{React.js}.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-14pt}
