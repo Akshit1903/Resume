@@ -14,20 +14,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install LaTeX
+      - name: Cache TeX Live packages
+        id: cache-texlive
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/texlive
+            ~/.texlive*
+          key: texlive-${{ runner.os }}-${{ hashFiles('**/*.tex', '**/*.sty', '**/*.cls') }}
+
+      - name: Install minimal LaTeX
+        if: steps.cache-texlive.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
-          sudo apt-get install -y texlive-full
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            latexmk
 
       - name: Build PDF
         run: |
           mkdir -p build
-          latexmk -silent -pdf -interaction=nonexistent -outdir=build main.tex
+          latexmk -silent -pdf -interaction=nonstopmode -outdir=build main.tex
           mv build/main.pdf ./resume.pdf
           rm -rf build/
 
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: resume.pdf
           body: "Automatically generated resume"
