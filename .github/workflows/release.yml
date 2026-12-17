@@ -2,8 +2,7 @@ name: Build and Release Resume
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -14,16 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cache TeX Live packages
+      - name: Restore TeX cache
         id: cache-texlive
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
-          path: |
-            /usr/local/texlive
-            ~/.texlive*
-          key: texlive-${{ runner.os }}-${{ hashFiles('**/*.tex', '**/*.sty', '**/*.cls') }}
+          path: /usr/share/texlive
+          key: texlive-2025-resume-v1
 
-      - name: Install minimal LaTeX
+      - name: Install LaTeX packages
         if: steps.cache-texlive.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
@@ -36,24 +33,25 @@ jobs:
             lmodern \
             latexmk
 
+      - name: Save TeX cache
+        if: steps.cache-texlive.outputs.cache-hit != 'true' && success()
+        uses: actions/cache/save@v4
+        with:
+          path: /usr/share/texlive
+          key: texlive-2025-resume-v1
+
       - name: Build PDF
         run: |
-          mkdir -p build
-          latexmk -pdf -interaction=nonstopmode -file-line-error -outdir=build main.tex || {
-            echo "=== Error summary from build/main.log ==="
-            grep -nE "^!|not found|Fatal error" build/main.log || tail -n 50 build/main.log
-            exit 1
-          }
-          mv build/main.pdf ./resume.pdf
-          rm -rf build/
+          latexmk -pdf -silent -interaction=nonstopmode -file-line-error -outdir=build main.tex
+          mv build/main.pdf resume.pdf
+          rm -rf build
 
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
           files: resume.pdf
-          body: "Automatically generated resume"
+          body: Automatically generated resume
           tag_name: latest
-          draft: false
-          prerelease: false
+          overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
