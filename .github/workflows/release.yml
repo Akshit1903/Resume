@@ -29,14 +29,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             texlive-latex-base \
+            texlive-latex-recommended \
             texlive-latex-extra \
             texlive-fonts-recommended \
+            texlive-fonts-extra \
             latexmk
 
       - name: Build PDF
         run: |
           mkdir -p build
-          latexmk -silent -pdf -interaction=nonstopmode -outdir=build main.tex
+          latexmk -pdf -interaction=nonstopmode -file-line-error -outdir=build main.tex || {
+            echo "=== Error summary from build/main.log ==="
+            grep -nE "^!|not found|Fatal error" build/main.log || tail -n 50 build/main.log
+            exit 1
+          }
           mv build/main.pdf ./resume.pdf
           rm -rf build/
 
