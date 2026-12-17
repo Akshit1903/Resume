@@ -1,4 +1,6 @@
 *
+!*/
 !*.tex
-!/.vscode
 !.gitignore
+!/.vscode/
+!/.github/
