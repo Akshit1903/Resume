@@ -1,0 +1,38 @@
+name: Build and Release Resume
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-full
+
+      - name: Build PDF
+        run: |
+          mkdir -p build
+          latexmk -silent -pdf -interaction=nonexistent -outdir=build main.tex
+          mv build/main.pdf ./resume.pdf
+          rm -rf build/
+
+      - name: Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: resume.pdf
+          body: "Automatically generated resume"
+          tag_name: latest
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

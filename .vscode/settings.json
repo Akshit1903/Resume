@@ -1,0 +1,5 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.interval": 500,
+  "latex-workshop.view.pdf.viewer": "tab"
+}
